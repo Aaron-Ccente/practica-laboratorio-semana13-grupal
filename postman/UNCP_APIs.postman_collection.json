@@ -1,0 +1,1975 @@
+{
+  "info": {
+    "_postman_id": "8044f10a-b4b5-4310-8ab1-262357147545",
+    "name": "UNCP - APIs REST (Biblioteca + TecnoMarket) - Semana 13",
+    "description": "Colección de la Práctica Grupal Semana 13. Ejecuta primero las peticiones de Autenticación: cada login guarda su token en una variable de colección. Después ejecuta los casos 1 y 2 en el orden mostrado. Ejemplo: GET /api/libros/ guarda {{libroId}} y GET /api/productos/ guarda {{productoId}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bibliotecarioToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estudianteToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "vendedorToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jwtAccess",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jwtRefresh",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "libroId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "prestamoId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "ordenId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "id": "169ff375-5b4d-4319-a966-6f545b320bca",
+      "name": "00 · Autenticación",
+      "description": "Obtén los tokens antes de ejecutar el resto de peticiones.",
+      "item": [
+        {
+          "id": "03572a0f-94e1-4ee7-965c-50c86e3b11f2",
+          "name": "Token DRF — admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Guarda el token en {{adminToken}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta 200 con token', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) { pm.collectionVariables.set('adminToken', datos.token); }",
+                  "console.log('Token guardado en la variable adminToken');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a56658d8-9fed-4a94-91c3-923e19675c62",
+          "name": "Token DRF — bibliotecario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Guarda el token en {{bibliotecarioToken}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"bibliotecario\",\n  \"password\": \"Clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta 200 con token', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) { pm.collectionVariables.set('bibliotecarioToken', datos.token); }",
+                  "console.log('Token guardado en la variable bibliotecarioToken');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "dd201807-5c44-4796-b792-2422457c76cd",
+          "name": "Token DRF — estudiante01",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Guarda el token en {{estudianteToken}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"estudiante01\",\n  \"password\": \"Clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta 200 con token', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) { pm.collectionVariables.set('estudianteToken', datos.token); }",
+                  "console.log('Token guardado en la variable estudianteToken');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "23421cea-c6e7-46bb-943e-b3fe1a81b9cd",
+          "name": "Token DRF — cliente01",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Guarda el token en {{clienteToken}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"cliente01\",\n  \"password\": \"Clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta 200 con token', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) { pm.collectionVariables.set('clienteToken', datos.token); }",
+                  "console.log('Token guardado en la variable clienteToken');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "efade273-ae49-463a-9a63-265889ead45b",
+          "name": "Token DRF — vendedor1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Guarda el token en {{vendedorToken}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"vendedor1\",\n  \"password\": \"Clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta 200 con token', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) { pm.collectionVariables.set('vendedorToken', datos.token); }",
+                  "console.log('Token guardado en la variable vendedorToken');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5518e9ce-40fd-491e-9b04-f8c0a59ff73a",
+          "name": "JWT — cliente (access + refresh)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/jwt/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "jwt"
+              ]
+            },
+            "description": "Guarda el access token en {{jwtAccess}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"cliente01\",\n  \"password\": \"Clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('JWT 200', function () { pm.response.to.have.status(200); });",
+                  "const datos = pm.response.json();",
+                  "if (datos.access) pm.collectionVariables.set('jwtAccess', datos.access);",
+                  "if (datos.refresh) pm.collectionVariables.set('jwtRefresh', datos.refresh);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "83ce7e64-33e3-472c-b53e-39e123790734",
+          "name": "JWT — refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/jwt/refresh/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "jwt",
+                "refresh"
+              ]
+            },
+            "description": "Obtiene un nuevo access token con el refresh guardado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{jwtRefresh}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const datos = pm.response.json();",
+                  "if (datos.access) pm.collectionVariables.set('jwtAccess', datos.access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1dd74209-bd62-4dfb-bc58-bccc11bea5f4",
+          "name": "Registro de usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registro/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            },
+            "description": "Crea un usuario con el modelo personalizado de accounts.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"nuevo_cliente\",\n  \"password\": \"Clave12345\",\n  \"email\": \"nuevo@ejemplo.pe\",\n  \"first_name\": \"Nuevo\",\n  \"last_name\": \"Cliente\",\n  \"tipo\": \"cliente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "1b0515e3-9d37-4e05-86d4-1882f30e408e",
+      "name": "01 · Caso 1 — Biblioteca UNCP",
+      "description": "RF1 a RF6 del sistema de gestión bibliotecaria.",
+      "item": [
+        {
+          "id": "e2377ea2-01a6-4da2-911a-b5b2bf4f6780",
+          "name": "1. Listar libros (público)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "libros"
+              ]
+            },
+            "description": "Paginación de 20 elementos. Guarda el primer id en {{libroId}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const datos = pm.response.json();",
+                  "    const items = datos.results || datos;",
+                  "    if (items.length) pm.collectionVariables.set('libroId', items[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0f63e5ad-6c30-41e2-a082-c4f3865fcb02",
+          "name": "2. Filtrar libros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/?categoria=ingenieria&anio__gte=2020&disponible=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "libros"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "ingenieria"
+                },
+                {
+                  "key": "anio__gte",
+                  "value": "2020"
+                },
+                {
+                  "key": "disponible",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Filtros exactos, rango de año y disponibilidad."
+          },
+          "response": []
+        },
+        {
+          "id": "514fa63e-360e-4a42-a16e-d1772e6f7990",
+          "name": "3. Buscar y ordenar libros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/?search=algoritmos&ordering=-anio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "libros"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "algoritmos"
+                },
+                {
+                  "key": "ordering",
+                  "value": "-anio"
+                }
+              ]
+            },
+            "description": "SearchFilter + OrderingFilter."
+          },
+          "response": []
+        },
+        {
+          "id": "c6ff8adc-35ec-4f40-9812-e390b7ba312c",
+          "name": "4. Crear libro (bibliotecario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "libros"
+              ]
+            },
+            "description": "Guarda el id creado en {{libroId}}.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bibliotecarioToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"9786123456789\",\n  \"titulo\": \"Diseño de APIs REST\",\n  \"autor_id\": 1,\n  \"categoria_id\": 1,\n  \"editorial\": \"UNCP\",\n  \"anio\": 2026,\n  \"stock\": 5,\n  \"estante\": \"A12\",\n  \"piso\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const datos = pm.response.json();",
+                  "    if (datos.id) pm.collectionVariables.set('libroId', datos.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "95040dc4-f14b-4de5-a5c1-cde7c68758f1",
+          "name": "5. Detalle de libro + HATEOAS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/{{libroId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ]
+            },
+            "description": "Incluye autor anidado, disponible y url."
+          },
+          "response": []
+        },
+        {
+          "id": "646f4d24-e36b-427f-b0c6-a10ab4155a91",
+          "name": "6. Listar autores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/autores/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "autores"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "71f05d3b-6634-44b1-9ca6-2e0ca5664700",
+          "name": "7. Listar categorías",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categorias/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "f472a3a9-1c00-4260-8d9a-69947d72113d",
+          "name": "8. Registrar préstamo (bibliotecario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prestamos"
+              ]
+            },
+            "description": "Valida stock y máximo 5 préstamos activos. Guarda {{prestamoId}}.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bibliotecarioToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro_id\": \"{{libroId}}\",\n  \"usuario_id\": 3,\n  \"fecha_devolucion\": \"2026-12-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const datos = pm.response.json();",
+                  "    if (datos.id) pm.collectionVariables.set('prestamoId', datos.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "646acc4b-d5de-44ca-b625-8ac848b04302",
+          "name": "9. Mis préstamos (estudiante)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prestamos"
+              ]
+            },
+            "description": "El queryset_devuelve solo los préstamos del usuario autenticado.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{estudianteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "a6b8201a-3290-4868-9791-556126f5576d",
+          "name": "10. Devolver préstamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/{{prestamoId}}/devolver/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prestamos",
+                "{{prestamoId}}",
+                "devolver"
+              ]
+            },
+            "description": "Cambia el estado a devuelto y suma una unidad al stock.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bibliotecarioToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const datos = pm.response.json();",
+                  "    if (datos.id) pm.collectionVariables.set('prestamoId', datos.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "61ef8462-5c8d-41c0-aaed-fe751fa7474e",
+          "name": "11. Préstamos vencidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/vencidos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prestamos",
+                "vencidos"
+              ]
+            },
+            "description": "@action que filtra fecha_devolucion < hoy.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bibliotecarioToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "166865a0-b00c-4040-9432-2bdbb847f453",
+          "name": "12. Perfil autenticado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/perfil/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "perfil"
+              ]
+            },
+            "description": "Datos privados, contador e historial de préstamos.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{estudianteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "35011af9-65eb-4755-bdb6-6304270b8346",
+          "name": "13. Listar usuarios (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "description": "Solo administradores.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "1570297c-c698-438d-a3e4-77c30e751175",
+      "name": "02 · Caso 2 — TecnoMarket Perú",
+      "description": "RF1 a RF7 de la plataforma de e-commerce.",
+      "item": [
+        {
+          "id": "8e33ad8f-ff5c-4507-b117-a8dd537a0605",
+          "name": "1. Listar productos (público)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "Paginación de 24 elementos. Guarda el primer id en {{productoId}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const datos = pm.response.json();",
+                  "    const items = datos.results || datos;",
+                  "    if (items.length) pm.collectionVariables.set('productoId', items[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7db0babe-321c-4b1b-8ce3-cbdbc5fa291e",
+          "name": "2. Filtrar productos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/?categoria=laptops&marca=dell&precio_min=500&precio_max=2000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "laptops"
+                },
+                {
+                  "key": "marca",
+                  "value": "dell"
+                },
+                {
+                  "key": "precio_min",
+                  "value": "500"
+                },
+                {
+                  "key": "precio_max",
+                  "value": "2000"
+                }
+              ]
+            },
+            "description": "Filtros por slug de categoría, marca y rango de precio."
+          },
+          "response": []
+        },
+        {
+          "id": "ecaaddc5-4d74-4160-9791-a5addcdbe735",
+          "name": "3. Buscar y ordenar productos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/?search=gaming%20laptop&ordering=-rating_promedio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "gaming laptop"
+                },
+                {
+                  "key": "ordering",
+                  "value": "-rating_promedio"
+                }
+              ]
+            },
+            "description": "Búsqueda full-text con límite por scope 'search'."
+          },
+          "response": []
+        },
+        {
+          "id": "16e39e57-8302-41dd-ac06-a663dcd12ce0",
+          "name": "4. Crear producto (vendedor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "Guarda el id creado en {{productoId}}.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"TMP-NUE-9999\",\n  \"nombre\": \"Laptop gaming nueva\",\n  \"descripcion\": \"Equipo de alto rendimiento\",\n  \"marca\": \"Dell\",\n  \"categoria_id\": 1,\n  \"precio\": 2499.99,\n  \"descuento_porcentaje\": 10,\n  \"stock\": 12,\n  \"especificaciones_tecnicas\": {\n    \"garantia\": \"12 meses\"\n  },\n  \"imagenes_data\": [\n    \"https://cdn.tecnomarket.pe/nuevo.jpg\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const datos = pm.response.json();",
+                  "    if (datos.id) pm.collectionVariables.set('productoId', datos.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1cb0a5af-cfda-4bfd-80e2-28b861bfdef0",
+          "name": "5. Detalle de producto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Categoría anidada, vendedor, calculados y enlaces HATEOAS."
+          },
+          "response": []
+        },
+        {
+          "id": "5277bdc2-9e10-46ea-a183-e5095bb7f0a9",
+          "name": "6. Reseñas de un producto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}/reseñas/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}",
+                "reseñas"
+              ]
+            },
+            "description": "@action de ProductoViewSet."
+          },
+          "response": []
+        },
+        {
+          "id": "064e19bd-4e21-4277-9549-b4cb4456367e",
+          "name": "7. Ver carrito",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito"
+              ]
+            },
+            "description": "Carrito activo del usuario.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "59b0a1cf-9235-4a77-9e68-fe15b84c85ee",
+          "name": "8. Agregar producto al carrito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/agregar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "agregar"
+              ]
+            },
+            "description": "Valida que la cantidad no supere el stock.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto_id\": \"{{productoId}}\",\n  \"cantidad\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "f5a05133-01e1-4857-90f0-f925b76a08d4",
+          "name": "9. Actualizar cantidad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/actualizar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "actualizar"
+              ]
+            },
+            "description": "Cantidad 0 elimina el item.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto_id\": \"{{productoId}}\",\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "0ac3e52c-2b00-4d38-b6b3-bdda2c92159a",
+          "name": "10. Eliminar producto del carrito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/eliminar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "eliminar"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto_id\": \"{{productoId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "f9d68b42-1e7d-4609-b042-a4da029c7176",
+          "name": "11. Vaciar carrito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/vaciar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "vaciar"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "9f34b95c-328d-4bbb-b206-2b29d4a4e6fe",
+          "name": "12. Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carrito/checkout/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "checkout"
+              ]
+            },
+            "description": "Crea la orden con snapshot de precios. Guarda {{ordenId}}.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion_envio\": \"Av. Universitaria 123, Huancayo\",\n  \"metodo_pago\": \"culqi\",\n  \"cupon_codigo\": \"BIENVENIDA10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const datos = pm.response.json();",
+                  "    if (datos.id) pm.collectionVariables.set('ordenId', datos.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b250bb04-ba4a-4f5d-8ab6-85b685803151",
+          "name": "13. Mis órdenes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ordenes/mis-ordenes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ordenes",
+                "mis-ordenes"
+              ]
+            },
+            "description": "LimitOffsetPagination (50).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "2038136a-6ade-410f-a7f5-23dd717e2327",
+          "name": "14. Cancelar orden",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ordenes/{{ordenId}}/cancelar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ordenes",
+                "{{ordenId}}",
+                "cancelar"
+              ]
+            },
+            "description": "Solo si está pendiente.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "23f23ac3-41e7-47e0-9b02-77c26e6109a6",
+          "name": "15. Cambiar estado de orden (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ordenes/{{ordenId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ordenes",
+                "{{ordenId}}"
+              ]
+            },
+            "description": "Genera número de seguimiento al pasar a 'enviada'.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"enviada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "e33e9aa4-a26d-4676-a6b8-51e5cf6e913f",
+          "name": "16. Listar reseñas (público)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reseñas/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reseñas"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "2c3f272f-88e4-4f89-8e54-cec39c2064c2",
+          "name": "17. Crear reseña (compra verificada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reseñas/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reseñas"
+              ]
+            },
+            "description": "Requiere haber comprado el producto y no haberlo cancelado.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clienteToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto_id\": \"{{productoId}}\",\n  \"calificacion\": 5,\n  \"titulo\": \"Excelente producto\",\n  \"comentario\": \"Llegó antes de lo previsto y funciona perfectamente.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "eeb03870-8d7a-4460-9b89-78e32c5be00d",
+          "name": "18. Alias ASCII de reseñas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/resenas/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "resenas"
+              ]
+            },
+            "description": "Equivalente a /api/reseñas/ para clientes que no codifican ñ."
+          },
+          "response": []
+        },
+        {
+          "id": "0c6db113-9fa1-4506-9f18-e438e1122c84",
+          "name": "19. Listar vendedores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vendedores/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vendedores"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "7d0d724e-040a-4a70-b893-a620b5454233",
+          "name": "20. Listar categorías de productos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categorias-productos/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias-productos"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "590acf14-1376-43d2-9c64-e390abe423e8",
+      "name": "03 · Documentación",
+      "description": "Esquema, Swagger UI y ReDoc.",
+      "item": [
+        {
+          "id": "9983e677-a397-4133-8d8f-fb488c56a9b9",
+          "name": "Esquema OpenAPI",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schema/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "schema"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "01885bdf-d9e4-4653-819b-ce343936c796",
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/docs/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "docs"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "id": "416b138f-b4bf-4a8f-a095-ad18e82636b6",
+          "name": "ReDoc",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/redoc/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "redoc"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
